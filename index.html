@@ -1,0 +1,591 @@
+<!DOCTYPE html>
+<html lang="zh-MY">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="心型 XinType — 大马华人性格测验。32道题，16种性格类型。Malaysian Chinese personality quiz.">
+<meta property="og:title" content="心型 XinType — 你是哪种大马华人？">
+<meta property="og:description" content="32道题发现你的性格类型。你是炒粿条、肉骨茶还是榴莲？">
+<meta property="og:type" content="website">
+<title>心型 XinType — 大马华人性格测验</title>
+<!-- AdSense: uncomment after approval
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-YOUR_ID" crossorigin="anonymous"></script>
+-->
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;background:#f7f4ee;color:#1a1a1a;min-height:100vh;font-size:16px}
+.wrap{max-width:640px;margin:0 auto;padding:0 18px 80px}
+header{padding:18px 0 0;display:flex;justify-content:space-between;align-items:center}
+.brand{font-size:20px;font-weight:700;color:#1a1a1a;letter-spacing:-.5px}
+.brand-sub{font-size:12px;font-weight:400;color:#aaa;margin-left:6px}
+.lang-bar{display:flex;background:#fff;border:1px solid #e0dbd0;border-radius:20px;overflow:hidden;padding:2px}
+.lang-bar button{background:none;border:none;padding:5px 14px;font-size:12px;cursor:pointer;color:#999;border-radius:16px;transition:all .15s;font-family:inherit}
+.lang-bar button.on{background:#1a1a1a;color:#fff;font-weight:500}
+.ad-slot{background:#ede9e0;border:1.5px dashed #ccc;border-radius:10px;padding:16px;text-align:center;font-size:12px;color:#bbb;margin:14px 0;line-height:1.6}
+.ad-slot strong{display:block;font-size:13px;color:#aaa;margin-bottom:4px}
+.screen{display:none}.screen.on{display:block}
+.intro-eyebrow{font-size:11px;color:#aaa;letter-spacing:.1em;text-transform:uppercase;margin-top:26px;margin-bottom:8px}
+.intro-title{font-size:46px;font-weight:800;line-height:1;color:#1a1a1a;margin-bottom:4px;letter-spacing:-2px}
+.intro-tagline{font-size:14px;color:#999;margin-bottom:18px}
+.intro-desc{background:#fff;border:1px solid #e0dbd0;border-radius:16px;padding:16px 18px;margin-bottom:16px;font-size:15px;line-height:1.75;color:#555}
+.type-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-bottom:18px}
+.type-chip{background:#fff;border:1px solid #e0dbd0;border-radius:11px;padding:8px 5px;text-align:center}
+.type-chip strong{display:block;font-size:12px;color:#1a1a1a;font-weight:600;margin-bottom:2px;line-height:1.25}
+.type-chip span{font-size:10px;color:#aaa;line-height:1.2}
+.start-btn{width:100%;background:#1a1a1a;color:#fff;border:none;border-radius:14px;padding:17px;font-size:16px;font-weight:600;cursor:pointer;transition:opacity .15s;font-family:inherit}
+.start-btn:hover{opacity:.82}
+.progress-wrap{padding-top:22px;margin-bottom:6px}
+.progress-bar{height:3px;background:#e0dbd0;border-radius:2px}
+.progress-fill{height:3px;background:#1a1a1a;border-radius:2px;transition:width .35s ease}
+.q-meta{display:flex;justify-content:space-between;align-items:center;font-size:12px;color:#bbb;margin:10px 0 18px}
+.q-cat{background:#f0ece2;color:#999;border-radius:20px;padding:3px 11px;font-size:11px}
+.q-text{font-size:18px;font-weight:600;line-height:1.5;color:#1a1a1a;margin-bottom:18px}
+.opt-list{display:flex;flex-direction:column;gap:9px}
+.opt{display:block;width:100%;text-align:left;background:#fff;border:1px solid #e0dbd0;border-radius:13px;padding:14px 17px;font-size:15px;color:#333;cursor:pointer;line-height:1.55;transition:background .12s,border-color .12s;font-family:inherit}
+.opt:hover{background:#f5f0e8;border-color:#c8c0b0}
+.opt.sel{background:#eef3fd;border-color:#5580dc;color:#2a50be}
+.nav-row{display:flex;justify-content:flex-start;margin-top:14px}
+.back-btn{background:#fff;border:1px solid #e0dbd0;border-radius:10px;padding:9px 17px;font-size:13px;color:#999;cursor:pointer;font-family:inherit;transition:all .12s}
+.back-btn:hover{border-color:#bbb;color:#555}
+.res-top{margin-top:22px;margin-bottom:14px}
+.res-code-badge{display:inline-block;background:#1a1a1a;color:#fff;font-size:12px;font-weight:700;padding:4px 13px;border-radius:20px;letter-spacing:.06em;margin-bottom:8px}
+.res-food-badge{display:inline-block;background:#f0ece2;color:#888;font-size:12px;padding:4px 13px;border-radius:20px;margin-left:7px;border:1px solid #e0dbd0}
+.res-name{font-size:30px;font-weight:800;line-height:1.1;color:#1a1a1a;margin-bottom:5px;letter-spacing:-1px}
+.res-sub{font-size:15px;color:#999}
+.res-card{background:#fff;border:1px solid #e0dbd0;border-radius:16px;padding:17px 19px;margin-bottom:10px}
+.res-card-label{font-size:10px;color:#bbb;letter-spacing:.1em;text-transform:uppercase;margin-bottom:11px;font-weight:600}
+.res-desc{font-size:15px;line-height:1.75;color:#333}
+.traits{display:flex;flex-wrap:wrap;gap:7px;margin-top:13px}
+.trait{font-size:13px;background:#f5f0e8;color:#666;border-radius:20px;padding:4px 13px;border:1px solid #e8e2d8}
+.dim-row{display:flex;align-items:center;gap:9px;margin-bottom:10px;font-size:12px}
+.dim-l{width:65px;text-align:right;color:#666;font-weight:500}
+.dim-r{width:65px;color:#666;font-weight:500}
+.dim-track{flex:1;height:6px;background:#f0ece2;border-radius:3px}
+.dim-fill{height:6px;border-radius:3px;transition:width .7s ease}
+.compat-grid{display:grid;grid-template-columns:1fr 1fr;gap:9px}
+.compat-item{background:#f7f4ee;border:1px solid #e0dbd0;border-radius:11px;padding:11px 13px}
+.compat-lbl{font-size:10px;color:#bbb;text-transform:uppercase;letter-spacing:.07em;margin-bottom:4px;font-weight:600}
+.compat-val{font-size:13px;font-weight:600;color:#1a1a1a}
+.celeb-val{font-size:16px;font-weight:600;color:#1a1a1a;margin-top:5px}
+.action-row{display:flex;gap:8px;margin-top:13px;flex-wrap:wrap}
+.action-btn{flex:1;min-width:88px;background:#fff;border:1px solid #e0dbd0;border-radius:11px;padding:11px 12px;font-size:14px;cursor:pointer;color:#333;transition:background .12s;font-family:inherit;font-weight:500;text-align:center}
+.action-btn:hover{background:#f5f0e8}
+.action-btn.primary{background:#1a1a1a;color:#fff;border-color:#1a1a1a}
+.action-btn.primary:hover{opacity:.84}
+.toast{position:fixed;bottom:28px;left:50%;transform:translateX(-50%);background:#1a1a1a;color:#fff;border-radius:24px;padding:11px 22px;font-size:13px;opacity:0;transition:opacity .25s;pointer-events:none;z-index:999;white-space:nowrap;font-family:inherit}
+.toast.show{opacity:1}
+footer{text-align:center;font-size:12px;color:#ccc;padding:22px 0;border-top:1px solid #e8e2d8;margin-top:26px;line-height:1.9}
+footer a{color:#ccc;text-decoration:none}
+footer a:hover{color:#aaa}
+@media(max-width:400px){
+  .intro-title{font-size:36px}
+  .type-grid{grid-template-columns:repeat(2,1fr)}
+  .dim-l,.dim-r{width:50px;font-size:11px}
+  .action-btn{font-size:13px;padding:11px 9px}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+  <div class="brand">心型<span class="brand-sub">XinType</span></div>
+  <div class="lang-bar">
+    <button id="btn-zh" class="on" onclick="setLang('zh')">中文</button>
+    <button id="btn-en" onclick="setLang('en')">English</button>
+  </div>
+</header>
+
+<div class="ad-slot">
+  <strong>Advertisement · 广告</strong>
+  批准 Google AdSense 后，将此处替换为 &lt;ins class="adsbygoogle"&gt; 代码。<br>
+  Replace with your AdSense &lt;ins&gt; tag after approval.
+  <!-- ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-YOUR_ID" data-ad-slot="TOP_SLOT_ID" data-ad-format="auto" data-full-width-responsive="true"></ins>
+  <script>(adsbygoogle=window.adsbygoogle||[]).push({});</script -->
+</div>
+
+<!-- ═══ INTRO ═══ -->
+<div class="screen on" id="s-intro">
+  <p class="intro-eyebrow" id="i-eyebrow">大马华人性格测验</p>
+  <h1 class="intro-title">心型</h1>
+  <p class="intro-tagline">XinType · Know Your Heart · 了解你的心</p>
+  <div class="intro-desc" id="i-desc">32道题，16种类型。用你最熟悉的大马食物，发现你的真实性格。华文 / English 双语，随时切换。</div>
+  <div class="type-grid" id="type-grid"></div>
+  <button class="start-btn" id="i-start" onclick="goQuiz()">开始测验 — 约5分钟</button>
+</div>
+
+<!-- ═══ QUIZ ═══ -->
+<div class="screen" id="s-q">
+  <div class="progress-wrap">
+    <div class="progress-bar"><div class="progress-fill" id="pf" style="width:0%"></div></div>
+  </div>
+  <div class="q-meta">
+    <span id="qnum">第 1 题，共 32 题</span>
+    <span class="q-cat" id="qcat">社交</span>
+  </div>
+  <p class="q-text" id="qtxt"></p>
+  <div class="opt-list" id="qopts"></div>
+  <div class="nav-row">
+    <button class="back-btn" id="back-btn" onclick="goBack()">← <span id="back-lbl">上一题</span></button>
+  </div>
+</div>
+
+<!-- ═══ RESULT ═══ -->
+<div class="screen" id="s-res">
+  <div class="res-top">
+    <span class="res-code-badge" id="rcode"></span>
+    <span class="res-food-badge" id="rfood"></span>
+    <h2 class="res-name" id="rname"></h2>
+    <p class="res-sub" id="rsub"></p>
+  </div>
+  <div class="ad-slot">
+    <strong>Advertisement · 广告</strong>
+    结果页广告位 / Result page ad slot
+    <!-- ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-YOUR_ID" data-ad-slot="RESULT_SLOT_ID" data-ad-format="auto" data-full-width-responsive="true"></ins>
+    <script>(adsbygoogle=window.adsbygoogle||[]).push({});</script -->
+  </div>
+  <div class="res-card">
+    <p class="res-card-label" id="rc-about">关于你</p>
+    <p class="res-desc" id="rdesc"></p>
+    <div class="traits" id="rtraits"></div>
+  </div>
+  <div class="res-card">
+    <p class="res-card-label" id="rc-dims">维度分析</p>
+    <div id="rdims"></div>
+  </div>
+  <div class="res-card">
+    <p class="res-card-label" id="rc-compat">契合 &amp; 互补</p>
+    <div class="compat-grid" id="rcompat"></div>
+  </div>
+  <div class="res-card">
+    <p class="res-card-label" id="rc-celeb">性格相近的大马华人</p>
+    <p class="celeb-val" id="rceleb"></p>
+  </div>
+  <div class="action-row">
+    <button class="action-btn" id="r-share" onclick="shareResult()">分享结果</button>
+    <button class="action-btn" id="r-restart" onclick="restart()">重新测验</button>
+    <button class="action-btn primary" id="r-ask" onclick="askClaude()">深入了解 ↗</button>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<footer>
+  <p>心型 XinType · 大马华人性格测验 · Made with ❤️ in Malaysia</p>
+  <p><a href="privacy.html">隐私政策 · Privacy Policy</a> &nbsp;·&nbsp; <a href="mailto:hello@xintype.my">联系我们 Contact</a></p>
+</footer>
+</div>
+
+<script>
+var L="zh",cur=0,answers=new Array(32).fill(null),resultCode=null;
+var sc={G:0,D:0,V:0,P:0,L:0,R:0,T:0,S:0};
+
+var PREVIEW=[
+  {food:{zh:"炒粿条",en:"Char Kway Teow"},lbl:{zh:"领袖型",en:"Leader"}},
+  {food:{zh:"福建面",en:"Hokkien Mee"},lbl:{zh:"创新型",en:"Innovator"}},
+  {food:{zh:"点心",en:"Dim Sum"},lbl:{zh:"凝聚型",en:"Connector"}},
+  {food:{zh:"叻沙",en:"Curry Laksa"},lbl:{zh:"暖心型",en:"Brightener"}},
+  {food:{zh:"鸡饭",en:"Chicken Rice"},lbl:{zh:"可靠型",en:"Anchor"}},
+  {food:{zh:"云吞面",en:"Wantan Mee"},lbl:{zh:"百搭型",en:"Versatile"}},
+  {food:{zh:"肉骨茶",en:"Bak Kut Teh"},lbl:{zh:"坚守型",en:"Nourisher"}},
+  {food:{zh:"杂饭",en:"Chap Fan"},lbl:{zh:"活力型",en:"Energiser"}},
+  {food:{zh:"怡保白咖啡",en:"Ipoh Coffee"},lbl:{zh:"分析型",en:"Analyst"}},
+  {food:{zh:"酿豆腐",en:"Yong Tau Fu"},lbl:{zh:"独创型",en:"Maverick"}},
+  {food:{zh:"榴莲",en:"Durian"},lbl:{zh:"深邃型",en:"Visionary"}},
+  {food:{zh:"糖水",en:"Tong Sui"},lbl:{zh:"梦想型",en:"Dreamer"}},
+  {food:{zh:"瓦煲饭",en:"Claypot Rice"},lbl:{zh:"精准型",en:"Perfectionist"}},
+  {food:{zh:"板面",en:"Pan Mee"},lbl:{zh:"稳定型",en:"Steadfast"}},
+  {food:{zh:"亚参叻沙",en:"Assam Laksa"},lbl:{zh:"深刻型",en:"Deep"}},
+  {food:{zh:"猪肠粉",en:"Chee Cheong Fun"},lbl:{zh:"自由型",en:"Free Spirit"}}
+];
+
+var Qs=[
+// ─── G/D · 1-8 ───────────────────────────────────────────────
+{zh:"下班后，你最可能用哪种方式放电？",en:"After work, how do you most likely recharge?",cats:{zh:"社交",en:"Social"},opts:[
+ {zh:"约朋友去mamak续摊，越夜越精神",en:"Go mamak with friends — more energetic as the night goes on",d:"G"},
+ {zh:"参加聚会或活动，和人互动让你充实",en:"Join a gathering — interaction fills you up",d:"G"},
+ {zh:"回家陪家人或伴侣，舒适的陪伴就够了",en:"Go home to family or partner — comfortable company is enough",d:"D"},
+ {zh:"一个人待在房间，独处是必须的",en:"Alone in your room — solo time is non-negotiable",d:"D"}]},
+{zh:"你参加一个认识人不多的婚宴。你会……",en:"You're at a wedding banquet where you barely know anyone. You…",cats:{zh:"社交",en:"Social"},opts:[
+ {zh:"主动搭话，结束时已认识一圈新朋友",en:"Initiate conversations — you leave with a whole new circle",d:"G"},
+ {zh:"跟认识的人聊，偶尔也跟陌生人打招呼",en:"Chat with familiar faces, occasionally engage with strangers",d:"G"},
+ {zh:"跟自己认识的人待在一起，不主动搭讪",en:"Stick with familiar faces — no need to initiate with strangers",d:"D"},
+ {zh:"数着时间什么时候可以礼貌地回家",en:"Quietly counting down until you can politely leave",d:"D"}]},
+{zh:"你心目中理想的周末是……",en:"Your ideal weekend looks like…",cats:{zh:"社交",en:"Social"},opts:[
+ {zh:"约满人，从早到晚都有活动",en:"Full schedule — plans from morning to night with people",d:"G"},
+ {zh:"有两三个聚会，也留时间和好友喝茶",en:"A couple of gatherings plus coffee with close friends",d:"G"},
+ {zh:"一两件事就好，其余时间在家放松",en:"One or two things out — rest of the time relaxing at home",d:"D"},
+ {zh:"谢绝所有邀约，家是最好的地方",en:"Decline all invites — home is exactly where you want to be",d:"D"}]},
+{zh:"你更喜欢哪种工作或合作方式？",en:"Which work or collaboration style suits you best?",cats:{zh:"社交",en:"Social"},opts:[
+ {zh:"大家一起brainstorm，人多力量大",en:"Group brainstorming — the more people, the better",d:"G"},
+ {zh:"有团队讨论，但由我来主导决策",en:"Team discussion as input, but you lead and decide",d:"G"},
+ {zh:"独自规划，必要时才咨询别人",en:"Plan independently — consult others only when needed",d:"D"},
+ {zh:"完全独立完成，不喜欢太多干扰",en:"Fully solo — you dislike group dynamics and interruptions",d:"D"}]},
+{zh:"你在社交媒体上的风格是……",en:"Your social media style is…",cats:{zh:"社交",en:"Social"},opts:[
+ {zh:"经常发帖和Stories，爱分享日常生活",en:"Post often — freely share your daily life",d:"G"},
+ {zh:"偶尔分享，也会积极和朋友互动",en:"Share occasionally and actively engage with others",d:"G"},
+ {zh:"主要是潜水，看多过发",en:"Mostly lurk — consume much more than you post",d:"D"},
+ {zh:"很少用，或只在家庭群组才会出现",en:"Rarely use it — only active in family group chats",d:"D"}]},
+{zh:"刚认识的人问你"你是做什么的"，你……",en:"Someone you just met asks \"what do you do?\" You…",cats:{zh:"社交",en:"Social"},opts:[
+ {zh:"兴奋地分享，话题展开后完全停不下来",en:"Enthusiastically share — the conversation never seems to end",d:"G"},
+ {zh:"简单介绍，对方有兴趣就继续聊",en:"Brief intro — go deeper only if they show genuine interest",d:"G"},
+ {zh:"简短回答，顺势把话题转回对方身上",en:"Answer briefly and redirect the conversation back to them",d:"D"},
+ {zh:"给最短的答案，希望对话尽快结束",en:"Give the shortest answer — hope it wraps up quickly",d:"D"}]},
+{zh:"农历新年拜年，你通常是……",en:"At a CNY open house, you usually…",cats:{zh:"社交",en:"Social"},opts:[
+ {zh:"全场走动，拜年拜遍每一桌每一个人",en:"Move around the whole venue — greet every single table",d:"G"},
+ {zh:"认识的人都见到，也认识几个新朋友",en:"Catch up with people you know and make a few new friends",d:"G"},
+ {zh:"坐定一桌，和熟悉的亲友聊就好了",en:"Stay at one table — chatting with familiar faces is enough",d:"D"},
+ {zh:"吃完就找合适的借口先告辞",en:"Finish eating and find a polite excuse to head home early",d:"D"}]},
+{zh:"你有烦恼时，通常会……",en:"When something is bothering you, you usually…",cats:{zh:"社交",en:"Social"},opts:[
+ {zh:"马上找朋友倾诉，说出来才舒服",en:"Immediately talk to friends — saying it out loud helps",d:"G"},
+ {zh:"找一两个信任的人聊聊",en:"Open up to one or two trusted people",d:"G"},
+ {zh:"自己先消化清楚，必要时才开口",en:"Process it alone first — speak up only when truly necessary",d:"D"},
+ {zh:"一个人处理，不喜欢把负担带给别人",en:"Handle it yourself — you dislike being a burden to others",d:"D"}]},
+// ─── V/P · 9-16 ──────────────────────────────────────────────
+{zh:"评估一个生意机会时，你最先想到的是……",en:"When evaluating a business opportunity, you first think about…",cats:{zh:"思维",en:"Thinking"},opts:[
+ {zh:"这个行业十年后的走势和长远潜力",en:"Where this industry will be in 10 years",d:"V"},
+ {zh:"它的增长空间和市场定位",en:"Its growth potential and market positioning",d:"V"},
+ {zh:"回本期、利润率和现金流能否撑住",en:"Payback period, margin, and whether cash flow holds",d:"P"},
+ {zh:"具体的执行计划和所需资源",en:"The specific execution plan and resources needed",d:"P"}]},
+{zh:"你偏好哪种学习方式？",en:"Which learning style fits you best?",cats:{zh:"思维",en:"Thinking"},opts:[
+ {zh:"先理解大原则和背后的逻辑，再看细节",en:"Understand the big principles and underlying logic first",d:"V"},
+ {zh:"了解大概框架，边做边填充细节",en:"Get the overall framework, fill in details as you go",d:"V"},
+ {zh:"给我步骤和例子，边做边学最有效",en:"Give me steps and examples — learning by doing works best",d:"P"},
+ {zh:"一步一步来，先把基础掌握好再进阶",en:"Step by step — master the basics before moving on",d:"P"}]},
+{zh:"你倾向于读哪一类书？",en:"What kind of books do you tend to read?",cats:{zh:"思维",en:"Thinking"},opts:[
+ {zh:"哲学、大历史、传记或思想类",en:"Philosophy, big history, biography, or books of ideas",d:"V"},
+ {zh:"行业趋势、战略分析或未来学",en:"Industry trends, strategy analysis, or futurism",d:"V"},
+ {zh:"教你具体技能和实操方法的实用类",en:"Practical books teaching concrete skills and methods",d:"P"},
+ {zh:"工具书或教程，有图有步骤最好",en:"Reference books or tutorials — best with clear steps and diagrams",d:"P"}]},
+{zh:"朋友问要不要辞职创业，你会先问……",en:"A friend asks if they should quit to start a business. You first ask…",cats:{zh:"思维",en:"Thinking"},opts:[
+ {zh:"「你的梦想是什么？这值不值得你去追？」",en:"\"What's your dream? Is this really worth chasing?\"",d:"V"},
+ {zh:"「这个行业的趋势怎样？长远有潜力吗？」",en:"\"What are the industry trends? Is there long-term potential?\"",d:"V"},
+ {zh:"「你现在存了多少钱？退路想好了吗？」",en:"\"How much savings do you have? What's your backup plan?\"",d:"P"},
+ {zh:"「先给我看你的商业计划书」",en:"\"Show me your business plan first\"",d:"P"}]},
+{zh:"你的投资风格最接近……",en:"Your investment style is closest to…",cats:{zh:"思维",en:"Thinking"},opts:[
+ {zh:"押注未来趋势，敢于长期持有",en:"Bet on future trends — willing to hold long-term",d:"V"},
+ {zh:"以增长股为主，接受一定风险换回报",en:"Mostly growth stocks — accept calculated risk for returns",d:"V"},
+ {zh:"稳健型，以股息股或定存为主",en:"Conservative — dividend stocks or fixed deposits",d:"P"},
+ {zh:"先看完财务报表和基本面才出手",en:"Only invest after thoroughly studying financials and fundamentals",d:"P"}]},
+{zh:"规划旅行时，你的做法是……",en:"When planning a trip, you…",cats:{zh:"思维",en:"Thinking"},opts:[
+ {zh:"先定好主题和感觉，细节之后再补",en:"Decide the theme and vibe first — details can come later",d:"V"},
+ {zh:"大概知道要去哪，留空间临场发挥",en:"Roughly know the destination — leave room to improvise",d:"V"},
+ {zh:"行程、酒店、交通全部安排好才出发",en:"Itinerary, hotel, and transport all confirmed before leaving",d:"P"},
+ {zh:"负责做全套攻略，Excel表格列得清清楚楚",en:"Full research — detailed spreadsheet, day by day",d:"P"}]},
+{zh:"朋友提出一个新点子，你的第一反应是……",en:"A friend presents a new idea. Your first reaction is…",cats:{zh:"思维",en:"Thinking"},opts:[
+ {zh:"兴奋地发散，想象所有可能的应用场景",en:"Get excited imagining all the possible ways this could work",d:"V"},
+ {zh:"思考这个点子在更大格局里的意义",en:"Think about where it fits in the bigger picture",d:"V"},
+ {zh:"立刻想到执行难度和现实障碍",en:"Immediately think about execution difficulty and real obstacles",d:"P"},
+ {zh:"问他打算怎么做、要多少时间和钱",en:"Ask how they plan to execute, how long, and how much it costs",d:"P"}]},
+{zh:"你看关于企业家的纪录片，最感兴趣的部分是……",en:"Watching a documentary about an entrepreneur, you're most drawn to…",cats:{zh:"思维",en:"Thinking"},opts:[
+ {zh:"他们最初的愿景和改变世界的想法",en:"Their original vision and idea to change the world",d:"V"},
+ {zh:"行业的宏观趋势和他们如何看到机会",en:"The macro trends and how they spotted the opportunity",d:"V"},
+ {zh:"具体的商业模式和盈利方式",en:"The specific business model and how they made it profitable",d:"P"},
+ {zh:"日常运营和团队管理的细节",en:"The day-to-day operations and how they managed the team",d:"P"}]},
+// ─── L/R · 17-24 ─────────────────────────────────────────────
+{zh:"两个好朋友闹矛盾，来找你评理。你……",en:"Two close friends are in conflict and want your opinion. You…",cats:{zh:"决策",en:"Deciding"},opts:[
+ {zh:"分析清楚谁更有道理，直说自己的立场",en:"Analyse who has the stronger argument and clearly say so",d:"L"},
+ {zh:"尽量保持中立，基于事实给建议",en:"Stay neutral and give fact-based advice",d:"L"},
+ {zh:"先安慰双方情绪，再慢慢帮他们沟通",en:"Comfort both sides first, then help them communicate",d:"R"},
+ {zh:"站在情绪受伤比较大的那一方",en:"Side with whoever seems most emotionally hurt",d:"R"}]},
+{zh:"同事在办公室突然哭起来。你……",en:"A colleague bursts into tears at the office. You…",cats:{zh:"决策",en:"Deciding"},opts:[
+ {zh:"给他们空间，等情绪平复后再理性处理",en:"Give space — address the issue rationally once emotions settle",d:"L"},
+ {zh:"询问发生了什么事，帮他们分析情况",en:"Ask what happened and help them analyse the situation",d:"L"},
+ {zh:"立刻过去陪着，什么都不说也没关系",en:"Go over immediately — just being present matters most",d:"R"},
+ {zh:"帮他们倒杯水，先让他们说完才开口",en:"Get them water, let them finish talking before you say anything",d:"R"}]},
+{zh:"你需要在两个候选人之间做招聘决定……",en:"Making a hiring decision between two candidates…",cats:{zh:"决策",en:"Deciding"},opts:[
+ {zh:"选资历和能力客观上更强的那一个",en:"Choose the one who is objectively more experienced and capable",d:"L"},
+ {zh:"参考测评数据和面试表现来决定",en:"Rely on assessment scores and interview performance",d:"L"},
+ {zh:"也会把跟团队文化的契合度纳入考量",en:"Also factor in how well they'd fit the team culture",d:"R"},
+ {zh:"跟直觉走，哪个感觉更能融入团队",en:"Go with your gut — who feels like the better team fit",d:"R"}]},
+{zh:"公司出台了一个你认为有问题的政策。你……",en:"Your company announces a policy you think is problematic. You…",cats:{zh:"决策",en:"Deciding"},opts:[
+ {zh:"如果数据支持这个决定，就理性接受",en:"If the data supports the decision, you accept it rationally",d:"L"},
+ {zh:"分析利弊，再决定值不值得提出异议",en:"Analyse pros and cons before deciding whether to object",d:"L"},
+ {zh:"先观察同事反应，了解大家的感受",en:"First gauge colleagues' reactions to understand how everyone feels",d:"R"},
+ {zh:"担心对团队士气的影响，想替大家发声",en:"Worried about morale — want to speak up on everyone's behalf",d:"R"}]},
+{zh:"你的工作被上司严厉批评。你……",en:"Your work receives harsh criticism from your boss. You…",cats:{zh:"决策",en:"Deciding"},opts:[
+ {zh:"冷静筛选，找出反馈中有用的部分",en:"Calmly sift through it and extract what is actually useful",d:"L"},
+ {zh:"心里可能不舒服，但会理性回应和改进",en:"Might sting inside but respond and improve rationally",d:"L"},
+ {zh:"需要时间消化情绪，才能正常运作",en:"Need time to process the feelings before functioning normally",d:"R"},
+ {zh:"很受伤，需要找人倾诉才能好受",en:"Feel genuinely hurt — need to talk it out to recover",d:"R"}]},
+{zh:"面对人生重大决定（换工作、换城市），你……",en:"Making a major life decision — new job, moving city — you…",cats:{zh:"决策",en:"Deciding"},opts:[
+ {zh:"做spreadsheet列利弊，数据先行",en:"Build a pros and cons spreadsheet — data leads",d:"L"},
+ {zh:"广泛调查研究，理性权衡各选项",en:"Do extensive research and rationally weigh every option",d:"L"},
+ {zh:"认真考虑这个决定对身边重要的人的影响",en:"Seriously consider how it will affect the people around you",d:"R"},
+ {zh:"跟着心走，感觉对了就是对了",en:"Follow your heart — if it feels right, it is right",d:"R"}]},
+{zh:"朋友请你诚实评价一个有问题的生意想法……",en:"A friend asks for your honest take on a flawed business idea…",cats:{zh:"决策",en:"Deciding"},opts:[
+ {zh:"直接说出问题所在，对朋友才是真正的好",en:"Directly point out the problems — that's what real friends do",d:"L"},
+ {zh:"给出客观分析，清晰列出风险和挑战",en:"Give objective analysis and clearly lay out the risks",d:"L"},
+ {zh:"先肯定他的努力，再温和地提出顾虑",en:"Affirm their effort first, then gently raise your concerns",d:"R"},
+ {zh:"担心伤感情，正面的话自然说得比较多",en:"Worry about hurting feelings — you say more positive things",d:"R"}]},
+{zh:"和朋友一起看催泪电影时，你……",en:"Watching a tearjerker with friends, you…",cats:{zh:"决策",en:"Deciding"},opts:[
+ {zh:"基本上不会哭，毕竟这只是虚构的故事",en:"Basically don't cry — it's fiction after all",d:"L"},
+ {zh:"内心有感触，但不会表露出来",en:"Feel it inside but keep it composed on the outside",d:"L"},
+ {zh:"眼眶会红，努力忍住但不一定忍得住",en:"Eyes get red — try to hold it but don't always succeed",d:"R"},
+ {zh:"完全不掩饰，哭了就哭",en:"Don't hide it at all — if you cry, you cry",d:"R"}]},
+// ─── T/S · 25-32 ─────────────────────────────────────────────
+{zh:"你手机里的日历……",en:"Your phone calendar…",cats:{zh:"生活",en:"Lifestyle"},opts:[
+ {zh:"满满当当，连吃饭时间都block好了",en:"Packed — even meal times are blocked off",d:"T"},
+ {zh:"重要的都有记下来，主要事项都有规划",en:"All important things logged — main items are planned",d:"T"},
+ {zh:"只记几个不能忘的约，其他看情况",en:"Only a few unmissable appointments — everything else is fluid",d:"S"},
+ {zh:"什么日历？用脑记就够了",en:"What calendar? You just remember things in your head",d:"S"}]},
+{zh:"一个项目的截止日期在下个月。你……",en:"A project deadline is next month. You…",cats:{zh:"生活",en:"Lifestyle"},opts:[
+ {zh:"第一天就把任务分解，每周设进度目标",en:"Break down tasks on day one with clear weekly milestones",d:"T"},
+ {zh:"提早开始，不喜欢最后关头的压力",en:"Start early — you genuinely hate last-minute pressure",d:"T"},
+ {zh:"开头做一些，临近截止日才全速前进",en:"Do some work early, then go full speed near the deadline",d:"S"},
+ {zh:"压力下才有灵感，最后几天才真正爆发",en:"Pressure unlocks your best work — you burst into action at the end",d:"S"}]},
+{zh:"农历新年快到了。你……",en:"CNY is approaching. You…",cats:{zh:"生活",en:"Lifestyle"},opts:[
+ {zh:"年初就预订好餐厅，行程全部规划好",en:"Restaurant booked at the start of the year — full plan ready",d:"T"},
+ {zh:"提早一两个月把主要安排定下来",en:"Main arrangements planned one to two months ahead",d:"T"},
+ {zh:"大概知道要做什么，细节到时再说",en:"Roughly know the plan — figure out details closer to the date",d:"S"},
+ {zh:"每年都随机应变，反正总会有得吃",en:"Spontaneous every year — there's always food somewhere",d:"S"}]},
+{zh:"你去茶室，平时点的东西卖完了。你……",en:"You arrive at the kopitiam and your usual order is sold out. You…",cats:{zh:"生活",en:"Lifestyle"},opts:[
+ {zh:"有点失落，下次出门前会先确认",en:"A little disappointed — you'll confirm availability next time",d:"T"},
+ {zh:"没所谓，点第二选择就好了",en:"Fine — just order your second choice without any fuss",d:"T"},
+ {zh:"刚好可以尝试新东西！",en:"Great opportunity to try something new!",d:"S"},
+ {zh:"随便，能吃就好，不介意",en:"Doesn't matter at all — food is food",d:"S"}]},
+{zh:"朋友在约好出发前两小时突然取消晚饭。你……",en:"A friend cancels dinner 2 hours before you were meant to leave. You…",cats:{zh:"生活",en:"Lifestyle"},opts:[
+ {zh:"有点不满，我已经把时间排好了",en:"A bit annoyed — you had your whole evening arranged",d:"T"},
+ {zh:"理解，但希望下次能早点通知",en:"You understand, but hope they'll give more notice next time",d:"T"},
+ {zh:"没问题，改天再约！",en:"No problem at all — let's reschedule!",d:"S"},
+ {zh:"意外自由了，临时找点好玩的事",en:"Unexpectedly free! Time to find something fun on the spot",d:"S"}]},
+{zh:"出门旅行时，你的打包方式是……",en:"When packing for a trip, you…",cats:{zh:"生活",en:"Lifestyle"},opts:[
+ {zh:"一周前就开始列清单，前一天打包完毕",en:"Start a checklist a week before — fully packed the day before",d:"T"},
+ {zh:"两三天前开始，有清单但不会太紧张",en:"Start two or three days ahead — have a list, keep it relaxed",d:"T"},
+ {zh:"出发前一晚才开始收",en:"Start packing the night before departure",d:"S"},
+ {zh:"出发当天早上，拿什么算什么",en:"Throw things in the bag the morning you leave",d:"S"}]},
+{zh:"你的工作桌或房间……",en:"Your workspace or room…",cats:{zh:"生活",en:"Lifestyle"},opts:[
+ {zh:"一切都有固定的位置，整整齐齐",en:"Everything has its place — perfectly organised at all times",d:"T"},
+ {zh:"整体整洁，偶尔有点乱但会主动收拾",en:"Generally tidy — occasionally messy but you clean it up",d:"T"},
+ {zh:"看起来乱，但我知道东西在哪里",en:"Looks messy to others, but you know where everything is",d:"S"},
+ {zh:"乱是创意的证明，整理是浪费时间",en:"Mess is proof of creativity — tidying feels like wasted time",d:"S"}]},
+{zh:"假期突然多出一天空档。你……",en:"You unexpectedly get a free day off during a holiday. You…",cats:{zh:"生活",en:"Lifestyle"},opts:[
+ {zh:"马上想好怎么用，不浪费这一天",en:"Immediately plan how to make the most of this day",d:"T"},
+ {zh:"想好大概要做什么，大方向先定下来",en:"Have a rough idea in mind — set a general direction",d:"T"},
+ {zh:"完全没计划，看当天心情决定",en:"No plan at all — decide based on how you feel that day",d:"S"},
+ {zh:"什么都不做也没关系，随便躺着就很好",en:"Doing nothing is completely fine — lying around is great",d:"S"}]}
+];
+
+var T={
+ GVLT:{food:{zh:"炒粿条",en:"Char Kway Teow"},sub:{zh:"带着镬气的天生领袖",en:"The wok hei leader"},
+  desc:{zh:"你就是那团镬气。就像炒粿条需要猛火和真功夫才能炒出那独特的香气，你在压力下反而发光，天生懂得把混乱变成精彩。你有魄力、有策略，而且知道如何点燃身边每个人的热情。大家愿意跟着你走，因为你永远走在前面。",
+        en:"You bring the wok hei. Like char kway teow that only reaches its peak under extreme flame, you thrive under pressure and turn chaos into results. Charismatic, strategic, and a natural at rallying people. When you lead, people follow not because they have to, but because they want to."},
+  traits:{zh:["有魅力","策略型","大胆","果断","善于激励"],en:["Charismatic","Strategic","Bold","Decisive","Motivating"]},
+  celeb:"郭鹤年 Robert Kuok",match:{zh:["最佳契合: DPRS 猪肠粉","良好互补: DVRS 糖水"],en:["Best match: DPRS Chee Cheong Fun","Good complement: DVRS Tong Sui"]},dims:[72,62,68,72]},
+ GVLS:{food:{zh:"福建面",en:"Hokkien Mee"},sub:{zh:"大胆、烟熏，满脑子点子",en:"Bold, smoky, always brewing something new"},
+  desc:{zh:"浓郁、深沉、毫不妥协——就像福建面那浓烈的虾汤。你充满创意，行动快，总有新点子冒出来。你不需要别人的认可，因为你已经知道自己要去哪里。走到哪里都令人印象深刻，但你根本不是为了留下印象而活。",
+        en:"Dark, rich, unapologetically intense — like hokkien mee's deep prawn broth. Innovative, fast-moving, always cooking up something new. You don't need validation because you already know where you're headed. Impressive wherever you go, but you're not living for impressions."},
+  traits:{zh:["创新","活力充沛","大胆","独立","直接"],en:["Innovative","Energetic","Bold","Independent","Direct"]},
+  celeb:"黄明志 Namewee",match:{zh:["最佳契合: DPRT 亚参叻沙","良好互补: DVRT 榴莲"],en:["Best match: DPRT Assam Laksa","Good complement: DVRT Durian"]},dims:[72,62,68,28]},
+ GVRT:{food:{zh:"点心",en:"Dim Sum"},sub:{zh:"把大家聚在一起的那个人",en:"The one who brings everyone together"},
+  desc:{zh:"点心最好在一大桌人一起享用——你也是。你看到每个人身上的闪光点，热爱建立社群，有种让很不一样的人也能融洽相处的天赋。你的愿景是真实的，你的关怀也是真实的——这两样加在一起，让你无可取代。",
+        en:"Dim sum is best enjoyed at a full table — and so are you. You see the best in everyone, love building community, and have a rare gift for making very different people click. Your vision is real, your care for people is real — those two together make you irreplaceable."},
+  traits:{zh:["同理心强","有感染力","包容","有远见","善于凝聚"],en:["Empathetic","Inspiring","Inclusive","Visionary","Connecting"]},
+  celeb:"杨紫琼 Michelle Yeoh",match:{zh:["最佳契合: DPLS 板面","良好互补: DVLS 酿豆腐"],en:["Best match: DPLS Pan Mee","Good complement: DVLS Yong Tau Fu"]},dims:[72,62,32,72]},
+ GVRS:{food:{zh:"叻沙",en:"Curry Laksa"},sub:{zh:"温暖、生动、充满生命力",en:"Warm, vibrant, and full of life"},
+  desc:{zh:"浓郁、有层次、立刻暖心——就像吉隆坡雨天的一碗叻沙。你随性、热情，让每个人都有宾至如归的感觉。你活在当下，把色彩和温暖带进每一个聚会。跟你在一起，人们总是觉得被看见。",
+        en:"Rich, layered, and instantly comforting — like curry laksa on a rainy KL afternoon. Spontaneous and warm-hearted, you make everyone feel at home. You live in the moment and bring colour and warmth to every gathering. People always feel genuinely seen around you."},
+  traits:{zh:["随性","热情","善于交际","有创意","暖心"],en:["Spontaneous","Warm","Sociable","Creative","Heartwarming"]},
+  celeb:"戴佩妮 Penny Tai",match:{zh:["最佳契合: DPLT 瓦煲饭","良好互补: DVLT 怡保白咖啡"],en:["Best match: DPLT Claypot Rice","Good complement: DVLT Ipoh Coffee"]},dims:[72,62,32,28]},
+ GPLT:{food:{zh:"鸡饭",en:"Hainanese Chicken Rice"},sub:{zh:"经典、可信赖、不可或缺",en:"Classic, trusted, and indispensable"},
+  desc:{zh:"人人都爱鸡饭——从不让人失望，永远有水准。就像这道经典料理，你可靠、有条理，是大家需要帮忙时第一个想到的人。你把事情做好、做对，不搞事，不需要掌声，但你的缺席一定会被人发现。",
+        en:"Everyone loves chicken rice — it never disappoints and always delivers. Like this beloved classic, you're reliable, well-organised, and the first person people think of when they need help. You do things right without needing applause — but your absence is always noticed."},
+  traits:{zh:["可靠","有条理","负责任","稳定","高效"],en:["Reliable","Organised","Responsible","Steady","Efficient"]},
+  celeb:"叶蕙芬 Hannah Yeoh",match:{zh:["最佳契合: DVRS 糖水","良好互补: GVRS 叻沙"],en:["Best match: DVRS Tong Sui","Good complement: GVRS Curry Laksa"]},dims:[72,40,68,72]},
+ GPLS:{food:{zh:"云吞面",en:"Wantan Mee"},sub:{zh:"百搭、实用，人人都爱找你",en:"Versatile, practical, and always the go-to"},
+  desc:{zh:"云吞面干捞汤捞都好吃，配叉烧配烧鸭都行——百搭之王。就像这道灵活的料理，你能适应任何情况，跟谁都合得来，永远有实用的解决方案。你是每个团队都需要的那种人。",
+        en:"Wantan mee works dry or soupy, with char siu or roast duck — the ultimate all-rounder. Like this flexible classic, you adapt to any situation, get along with everyone, and always have a practical solution ready. You are the person every team needs."},
+  traits:{zh:["灵活","务实","好相处","可靠","实事求是"],en:["Flexible","Practical","Easy-going","Reliable","Grounded"]},
+  celeb:"阿牛 Ah Niu",match:{zh:["最佳契合: DVRT 榴莲","良好互补: GVRT 点心"],en:["Best match: DVRT Durian","Good complement: GVRT Dim Sum"]},dims:[72,40,68,28]},
+ GPRT:{food:{zh:"肉骨茶",en:"Bak Kut Teh"},sub:{zh:"慢工出细活，充满内涵",en:"Slow, nourishing, and full of substance"},
+  desc:{zh:"肉骨茶需要数小时慢炖才能炖出那深厚浓郁的味道——你也一样。耐心、有原则、充满温情，你做事认真不马虎。你不追求速度，你追求做对。跟你在一起，人们感到被真心滋养和被看见。",
+        en:"Bak kut teh takes hours of slow simmering to develop its deep, rich flavour — and so do you. Patient, principled, and full of genuine warmth. You don't chase speed, you chase right. People feel truly nourished just being around you."},
+  traits:{zh:["耐心","有原则","温暖","细心","坚守承诺"],en:["Patient","Principled","Warm","Thorough","Committed"]},
+  celeb:"朱伟文 Jimmy Choo",match:{zh:["最佳契合: DVLS 酿豆腐","良好互补: GVLS 福建面"],en:["Best match: DVLS Yong Tau Fu","Good complement: GVLS Hokkien Mee"]},dims:[72,40,32,72]},
+ GPRS:{food:{zh:"杂饭",en:"Chap Fan (Economy Rice)"},sub:{zh:"务实、接地气，走到哪都带着活力",en:"Practical, grounded, and energising everywhere"},
+  desc:{zh:"杂饭每天中午把大家聚在一起——务实、满足、不造作。你活力充沛、善于交际，喜欢置身于热闹之中。你不需要fancy的头衔或高大上的舞台，你就是能让任何地方都变得有人情味的那个人。",
+        en:"Economy rice brings people together every lunchtime — practical, satisfying, never pretentious. You're energetic, sociable, and love being in the middle of the action. You don't need a fancy title or grand stage — you make any place feel alive and human."},
+  traits:{zh:["活力充沛","善于交际","务实","有趣","接地气"],en:["Energetic","Sociable","Practical","Fun","Grounded"]},
+  celeb:"Henry Golding (古尔丁)",match:{zh:["最佳契合: DVLT 怡保白咖啡","良好互补: GVLT 炒粿条"],en:["Best match: DVLT Ipoh Coffee","Good complement: GVLT Char Kway Teow"]},dims:[72,40,32,28]},
+ DVLT:{food:{zh:"怡保白咖啡",en:"Ipoh White Coffee"},sub:{zh:"精致、冷静、锋芒内敛",en:"Refined, cool-headed, and quietly sharp"},
+  desc:{zh:"顺滑、精致、静静地复杂——怡保白咖啡不需要吵闹就能出众。你看事情清晰透彻，总是比别人多想几步，更重实质而非表现。你那低调的自信，让人不由自主地尊重和信任。",
+        en:"Smooth, refined, and quietly complex — Ipoh white coffee doesn't need to shout to be exceptional. You see through situations clearly, think several steps ahead, and prefer substance over show. Your quiet confidence earns respect without ever asking for it."},
+  traits:{zh:["分析型","独立","策略性","沉稳","深思熟虑"],en:["Analytical","Independent","Strategic","Composed","Thoughtful"]},
+  celeb:"翁诗杰 Ong Tee Keat",match:{zh:["最佳契合: GPRS 杂饭","良好互补: GPRT 肉骨茶"],en:["Best match: GPRS Chap Fan","Good complement: GPRT Bak Kut Teh"]},dims:[28,62,68,72]},
+ DVLS:{food:{zh:"酿豆腐",en:"Yong Tau Fu"},sub:{zh:"走自己的路，独一无二",en:"Pick your own path — one of a kind"},
+  desc:{zh:"酿豆腐的精髓在于自己搭配——你会选择别人不会想到的组合。你有创意、独立自主，不走寻常路。传统框架对你来说太小了。你那与众不同的方式，正是你最大的竞争优势。",
+        en:"Yong tau fu is all about customisation — you pick combinations no one else would think of. Inventive, independent, and unwilling to follow the standard playbook. Conventional frameworks are too small for you. Your unconventional approach is your biggest competitive edge."},
+  traits:{zh:["创意十足","独立","非传统","敏锐","好奇心强"],en:["Inventive","Independent","Unconventional","Sharp","Curious"]},
+  celeb:"Pete Teo (杜汉清)",match:{zh:["最佳契合: GPRT 肉骨茶","良好互补: GPLT 鸡饭"],en:["Best match: GPRT Bak Kut Teh","Good complement: GPLT Chicken Rice"]},dims:[28,62,68,28]},
+ DVRT:{food:{zh:"榴莲",en:"Durian"},sub:{zh:"强烈、有深度、令人难忘",en:"Intense, layered, and unforgettable"},
+  desc:{zh:"不是每个人一开始都能接受榴莲，但接受了就再也忘不了。你有深厚的原则，对自己的愿景极度执着，真的很难被忽视。表面复杂，但对自己信念的忠诚，是你最打动人的地方。",
+        en:"Not everyone gets durian right away — but those who do never forget it. Deeply principled, intensely committed to your vision, and genuinely hard to ignore. Complex on the surface, but your loyalty to what you believe in is what moves people most."},
+  traits:{zh:["有深度","有远见","坚守原则","强烈","独特"],en:["Deep","Visionary","Principled","Intense","Unique"]},
+  celeb:"温子仁 James Wan",match:{zh:["最佳契合: GPLS 云吞面","良好互补: GVLS 福建面"],en:["Best match: GPLS Wantan Mee","Good complement: GVLS Hokkien Mee"]},dims:[28,62,32,72]},
+ DVRS:{food:{zh:"糖水",en:"Tong Sui"},sub:{zh:"甜蜜、梦幻、温柔而深刻",en:"Sweet, dreamy, and quietly profound"},
+  desc:{zh:"糖水温柔、暖心，比外表更有层次——就像你。你有丰富的想象力，同理心极强，能看到别人忽略的美好。你带着一种静静的温暖走过这个世界，在每个你经过的地方都留下了印记。",
+        en:"Tong sui is gentle, comforting, and more complex than it looks — like you. Imaginative, deeply empathetic, and able to see beauty where others don't. You move through the world with a quiet warmth that lingers long after you have left."},
+  traits:{zh:["想象力丰富","同理心强","理想主义","温柔","真诚"],en:["Imaginative","Empathetic","Idealistic","Gentle","Sincere"]},
+  celeb:"赵丽薇 Zee Avi",match:{zh:["最佳契合: GPLT 鸡饭","良好互补: GVLT 炒粿条"],en:["Best match: GPLT Chicken Rice","Good complement: GVLT Char Kway Teow"]},dims:[28,62,32,28]},
+ DPLT:{food:{zh:"瓦煲饭",en:"Claypot Rice"},sub:{zh:"有条不紊、层次分明、深度令人满足",en:"Methodical, layered, and deeply satisfying"},
+  desc:{zh:"瓦煲饭需要时间、精准和耐心——做得对，那层锅巴是纯金。你细致、有系统，对自己要求极高。你工作的成果，永远值得那份付出。那些真正懂的人，才知道你有多厉害。",
+        en:"Claypot rice takes time, precision, and patience — get it right and that crispy bottom is pure gold. Meticulous, systematic, high-standards. Your work always justifies the effort. Those who truly know, know exactly how good you are."},
+  traits:{zh:["细心","系统化","高标准","耐心","追求完美"],en:["Meticulous","Systematic","High standards","Patient","Perfectionist"]},
+  celeb:"曹观友 Chow Kon Yeow",match:{zh:["最佳契合: GVRS 叻沙","良好互补: GVRT 点心"],en:["Best match: GVRS Curry Laksa","Good complement: GVRT Dim Sum"]},dims:[28,40,68,72]},
+ DPLS:{food:{zh:"板面",en:"Pan Mee"},sub:{zh:"暖心、稳定、永远都在",en:"Comforting, steady, and always there"},
+  desc:{zh:"板面是下雨天的慰藉——不花哨，但永远恰到好处。你冷静、踏实、善于支持别人，低调又可靠。你不需要聚光灯，只是默默地出现，把该做的事做好。这种稳定，是很多人一辈子都在寻找的东西。",
+        en:"Pan mee is the rainy-day comfort food — no fuss, always hits the spot. Calm, grounded, supportive, and quietly reliable. You don't need the spotlight. You just consistently show up and do what needs to be done. That kind of reliability is what most people search their whole lives for."},
+  traits:{zh:["冷静","支持他人","可靠","踏实","低调"],en:["Calm","Supportive","Reliable","Grounded","Understated"]},
+  celeb:"梁静茹 Fish Leong",match:{zh:["最佳契合: GVRT 点心","良好互补: GVLT 炒粿条"],en:["Best match: GVRT Dim Sum","Good complement: GVLT Char Kway Teow"]},dims:[28,40,68,28]},
+ DPRT:{food:{zh:"亚参叻沙",en:"Assam Laksa"},sub:{zh:"复杂、大胆，需要慢慢品味",en:"Complex, bold, and an acquired taste"},
+  desc:{zh:"亚参叻沙是独一无二的——酸、鱼味、辣，却完美地融合在一起。你复杂、有原则，不容易被简单归类。一旦有人真正了解你，就无法想象没有你的视角的世界。你的深度是礼物，不是负担。",
+        en:"Assam laksa is unlike anything else — sour, fishy, spicy, and somehow perfect. Complex, principled, and refusing to fit neatly into any box. Once people truly understand you, they cannot imagine the world without your perspective. Your depth is a gift, not a burden."},
+  traits:{zh:["复杂","坚守原则","深思熟虑","独特","有深度"],en:["Complex","Principled","Thoughtful","Unique","Deep"]},
+  celeb:"林吉祥 Lim Kit Siang",match:{zh:["最佳契合: GVLS 福建面","良好互补: GVLT 炒粿条"],en:["Best match: GVLS Hokkien Mee","Good complement: GVLT Char Kway Teow"]},dims:[28,40,32,72]},
+ DPRS:{food:{zh:"猪肠粉",en:"Chee Cheong Fun"},sub:{zh:"顺滑、真实、自由的灵魂",en:"Smooth, authentic, and quietly free-spirited"},
+  desc:{zh:"外表简单、顺滑、深度令人满足——猪肠粉不需要华丽的包装就能出色。你真实、自由，按照自己的节奏和理由行事。你不追流行，不需要别人的认可，你只是做你自己。低调，却令人印象深刻。",
+        en:"Simple on the surface, silky smooth, and deeply satisfying — chee cheong fun does not need fancy packaging to be great. Authentic and free-spirited, doing things at your own pace for your own reasons. You do not chase trends or need validation. You just are who you are. Quietly remarkable."},
+  traits:{zh:["真实","自由","温和","随性","不造作"],en:["Authentic","Free-spirited","Gentle","Spontaneous","Unpretentious"]},
+  celeb:"纪华志 Kee Hua Chee",match:{zh:["最佳契合: GVLT 炒粿条","良好互补: GPLT 鸡饭"],en:["Best match: GVLT Char Kway Teow","Good complement: GPLT Chicken Rice"]},dims:[28,40,32,28]}
+};
+
+var COLORS=["#378ADD","#1D9E75","#D85A30","#BA7517"];
+var DIMLABELS={zh:[["外向","内向"],["远见","务实"],["逻辑","感性"],["计划","随性"]],en:[["Gregarious","Introverted"],["Visionary","Practical"],["Logic","Feeling"],["Planned","Spontaneous"]]};
+
+function el(id){return document.getElementById(id);}
+function tx(obj){return(obj&&obj[L])?obj[L]:(typeof obj==="string"?obj:"");}
+
+function setLang(lang){
+  L=lang;
+  el("btn-zh").className=lang==="zh"?"on":"";
+  el("btn-en").className=lang==="en"?"on":"";
+  document.documentElement.lang=lang==="zh"?"zh-MY":"en-MY";
+  if(el("s-intro").classList.contains("on"))renderIntro();
+  else if(el("s-q").classList.contains("on"))renderQ();
+  else if(el("s-res").classList.contains("on")&&resultCode)renderResult(resultCode);
+}
+
+function renderIntro(){
+  el("i-eyebrow").textContent=L==="zh"?"大马华人性格测验":"Malaysian Chinese Personality Quiz";
+  el("i-desc").textContent=L==="zh"
+    ?"32道题，16种类型。用你最熟悉的大马食物，发现你的真实性格。华文 / English 双语，随时切换。"
+    :"32 questions, 16 types. Discover your personality through Malaysian food you know and love. Switch language anytime.";
+  el("i-start").textContent=L==="zh"?"开始测验 — 约5分钟":"Start Quiz — ~5 minutes";
+  el("type-grid").innerHTML=PREVIEW.map(function(tp){
+    return'<div class="type-chip"><strong>'+tx(tp.food)+'</strong><span>'+tx(tp.lbl)+'</span></div>';
+  }).join("");
+}
+
+function goQuiz(){
+  el("s-intro").classList.remove("on");
+  el("s-q").classList.add("on");
+  renderQ();
+}
+
+function renderQ(){
+  var q=Qs[cur];
+  var pct=Math.round((cur/Qs.length)*100);
+  el("pf").style.width=pct+"%";
+  el("qnum").textContent=L==="zh"?"第"+(cur+1)+"题，共"+Qs.length+"题":"Question "+(cur+1)+" of "+Qs.length;
+  el("qcat").textContent=tx(q.cats);
+  el("qtxt").textContent=tx(q);
+  el("back-lbl").textContent=L==="zh"?"上一题":"Back";
+  el("back-btn").style.visibility=cur===0?"hidden":"visible";
+  var sel=answers[cur];
+  el("qopts").innerHTML=q.opts.map(function(opt,i){
+    return'<button class="opt'+(sel===i?" sel":"")+'" onclick="ans('+i+')">'+(L==="zh"?opt.zh:opt.en)+'</button>';
+  }).join("");
+}
+
+function ans(i){
+  if(answers[cur]!==null)sc[Qs[cur].opts[answers[cur]].d]--;
+  answers[cur]=i;
+  sc[Qs[cur].opts[i].d]++;
+  var btns=el("qopts").querySelectorAll(".opt");
+  btns.forEach(function(b,idx){b.classList.toggle("sel",idx===i);});
+  setTimeout(function(){
+    cur++;
+    if(cur>=Qs.length)calcResult();
+    else{renderQ();window.scrollTo({top:0,behavior:"smooth"});}
+  },260);
+}
+
+function goBack(){
+  if(cur===0)return;
+  cur--;renderQ();window.scrollTo({top:0,behavior:"smooth"});
+}
+
+function calcResult(){
+  var g=sc.G>=sc.D?"G":"D";
+  var v=sc.V>=sc.P?"V":"P";
+  var l=sc.L>=sc.R?"L":"R";
+  var s=sc.T>=sc.S?"T":"S";
+  resultCode=g+v+l+s;
+  el("s-q").classList.remove("on");
+  el("s-res").classList.add("on");
+  renderResult(resultCode);
+  window.scrollTo({top:0,behavior:"smooth"});
+}
+
+function renderResult(code){
+  var tp=T[code];
+  el("rcode").textContent=code;
+  el("rfood").textContent=tx(tp.food);
+  el("rname").textContent=tx(tp.food);
+  el("rsub").textContent=tx(tp.sub);
+  el("rdesc").textContent=tx(tp.desc);
+  el("rceleb").textContent=tp.celeb;
+  el("rtraits").innerHTML=tx(tp.traits).map(function(t){return'<span class="trait">'+t+"</span>";}).join("");
+  var labs=DIMLABELS[L];
+  el("rdims").innerHTML=labs.map(function(lb,i){
+    return'<div class="dim-row"><span class="dim-l">'+lb[0]+'</span><div class="dim-track"><div class="dim-fill" style="width:'+tp.dims[i]+'%;background:'+COLORS[i]+'"></div></div><span class="dim-r">'+lb[1]+"</span></div>";
+  }).join("");
+  el("rcompat").innerHTML=tp.match[L].map(function(m){
+    var p=m.split(": ");
+    return'<div class="compat-item"><div class="compat-lbl">'+p[0]+'</div><div class="compat-val">'+(p[1]||m)+"</div></div>";
+  }).join("");
+  el("rc-about").textContent=L==="zh"?"关于你":"About You";
+  el("rc-dims").textContent=L==="zh"?"维度分析":"Your Dimensions";
+  el("rc-compat").textContent=L==="zh"?"契合 & 互补":"Compatibility";
+  el("rc-celeb").textContent=L==="zh"?"性格相近的大马华人":"Malaysian Chinese with Similar Vibes";
+  el("r-share").textContent=L==="zh"?"分享结果":"Share Result";
+  el("r-restart").textContent=L==="zh"?"重新测验":"Try Again";
+  el("r-ask").textContent=L==="zh"?"深入了解 ↗":"Learn More ↗";
+}
+
+function shareResult(){
+  var tp=T[resultCode];
+  var txt=L==="zh"
+    ?"我的心型测验结果是 "+resultCode+" — "+tx(tp.food)+"（"+tx(tp.sub)+"）！快来测测你是哪种大马食物性格 → xintype.my"
+    :"My XinType result is "+resultCode+" — "+tx(tp.food)+" ("+tx(tp.sub)+")! Find out yours → xintype.my";
+  if(navigator.share)navigator.share({title:"心型 XinType",text:txt});
+  else if(navigator.clipboard)navigator.clipboard.writeText(txt).then(showToast);
+  else showToast();
+}
+
+function showToast(){
+  var t=el("toast");
+  t.textContent=L==="zh"?"已复制！分享给朋友吧 🎉":"Copied! Share with friends 🎉";
+  t.classList.add("show");
+  setTimeout(function(){t.classList.remove("show");},2800);
+}
+
+function askClaude(){
+  var tp=T[resultCode];
+  var msg=L==="zh"
+    ?"我的心型 XinType 测验结果是 "+resultCode+" — "+tx(tp.food)+"（"+tx(tp.sub)+"）。请告诉我更多关于这个性格类型的特点：主要优势、潜在弱点、适合的职业方向，以及作为大马华人，这个性格在本地文化背景里的意义。"
+    :"My XinType personality result is "+resultCode+" — "+tx(tp.food)+" ("+tx(tp.sub)+"). Tell me more about this type: key strengths, blind spots, suitable careers, and what this personality means in the context of Malaysian Chinese culture.";
+  window.open("https://claude.ai/new?q="+encodeURIComponent(msg),"_blank");
+}
+
+function restart(){
+  cur=0;sc={G:0,D:0,V:0,P:0,L:0,R:0,T:0,S:0};
+  answers=new Array(32).fill(null);resultCode=null;
+  el("s-res").classList.remove("on");
+  el("s-intro").classList.add("on");
+  renderIntro();window.scrollTo({top:0,behavior:"smooth"});
+}
+
+renderIntro();
+</script>
+</body>
+</html>
